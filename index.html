@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный лендинг-песочница для тренировки VK Pixel и Яндекс Метрики: 17 событий, форма, демо-оплата, ecommerce и встроенный отладчик.">
+  <title>Песочница VK Pixel и Яндекс Метрики — учебный лендинг</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Ccircle cx='25' cy='32' r='12' fill='%230a7cff'/%3E%3Ccircle cx='39' cy='32' r='12' fill='%23ff3f2e' fill-opacity='.85'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+  <!-- ==========================================================================
+       РУЧНАЯ УСТАНОВКА СЧЁТЧИКОВ
+       --------------------------------------------------------------------------
+       Ниже — официальные коды Яндекс Метрики и VK Pixel в инертном контейнере
+       <template>: браузер их НЕ выполняет, двойного счёта нет.
+
+       Как включить вручную:
+       1. Скопируйте нужный сниппет из <template> в <head> (можно в это место).
+       2. Замените плейсхолдеры на свои ID:
+            ВАШ_НОМЕР_МЕТРИКИ   → например 12345678
+            ВАШ_ID_ПИКСЕЛЯ      → например VK-RTRG-96471-KZ24cpR
+       3. В js/config.js задайте те же ID и поставьте autoLoad: false.
+       4. Не оставляйте autoLoad: true — иначе analytics.js загрузит счётчики
+          второй раз.
+
+       Подробная инструкция и проверка: COUNTERS.md
+       ========================================================================== -->
+  <template id="counter-snippets">
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+      (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) { return; }
+        }
+        k = e.createElement(t), a = e.getElementsByTagName(t)[0];
+        k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+      ym('ВАШ_НОМЕР_МЕТРИКИ', 'init', {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true,
+        ecommerce: true,
+        triggerEvent: true
+      });
+    </script>
+    <noscript>
+      <div><img src="https://mc.yandex.ru/watch/ВАШ_НОМЕР_МЕТРИКИ" style="position:absolute; left:-9999px;" alt=""></div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+
+    <!-- VK Pixel -->
+    <script type="text/javascript">
+      var _tmr = window._tmr || (window._tmr = []);
+      _tmr.push({ id: 'ВАШ_ID_ПИКСЕЛЯ', type: 'pageView', start: (new Date()).getTime() });
+      (function (d, w, id) {
+        if (d.getElementById(id)) return;
+        var ts = d.createElement('script'); ts.type = 'text/javascript'; ts.async = true; ts.id = id;
+        ts.src = 'https://top-fwz1.mail.ru/js/code.js';
+        var f = function () {
+          var s = d.getElementsByTagName('script')[0];
+          s.parentNode.insertBefore(ts, s);
+        };
+        if (w.opera === '[object Opera]') {
+          d.addEventListener('DOMContentLoaded', f, false);
+        } else {
+          f();
+        }
+      })(document, window, 'tmr-code');
+    </script>
+    <noscript>
+      <div><img src="https://top-fwz1.mail.ru/counter?id=ВАШ_ID_ПИКСЕЛЯ;js=na" style="position:absolute; left:-9999px;" alt="VK Pixel"></div>
+    </noscript>
+    <!-- /VK Pixel -->
+  </template>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="песочница.analytics — в начало страницы">
+        <span class="logo__mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="logo__text">песочница<span>.</span>analytics</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a href="#inside" data-track="nav_click" data-track-params='{"link":"inside"}'>Что внутри</a>
+        <a href="#events" data-track="nav_click" data-track-params='{"link":"events"}'>События</a>
+        <a href="#pricing" data-track="nav_click" data-track-params='{"link":"pricing"}'>Тарифы</a>
+        <a href="#practice" data-track="nav_click" data-track-params='{"link":"practice"}'>Практика</a>
+        <a href="#faq" data-track="nav_click" data-track-params='{"link":"faq"}'>FAQ</a>
+        <a class="btn btn--small btn--primary nav__cta" href="#lead" data-track="cta_click" data-track-params='{"place":"header","target":"lead"}'>Тестовая заявка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="badge">
+            <span class="badge__dot" aria-hidden="true"></span>
+            Учебный лендинг · только демо-данные
+          </p>
+          <h1>Песочница <span class="grad">VK&nbsp;Pixel</span> и <span class="grad grad--red">Яндекс&nbsp;Метрики</span></h1>
+          <p class="hero__lead">
+            17 событий, форма с валидацией и демо-оплата на одном экране.
+            Подставьте свои ID — и тренируйтесь ловить цели, ecommerce и UTM,
+            не рискуя боевым сайтом и бюджетом.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#practice" data-track="cta_click" data-track-params='{"place":"hero","target":"practice"}'>
+              Начать практику
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="btn btn--ghost" type="button" data-open-debug>
+              <span class="live-dot" aria-hidden="true"></span>
+              Открыть отладчик
+            </button>
+          </div>
+
+          <dl class="hero__stats">
+            <div><dt>17</dt><dd>событий</dd></div>
+            <div><dt>2</dt><dd>счётчика</dd></div>
+            <div><dt>1</dt><dd>файл конфига</dd></div>
+            <div><dt>0</dt><dd>бэкенда</dd></div>
+          </dl>
+
+          <p class="hero__note">
+            Реальных отправок на сервер нет: заявки и «оплаты» живут только в браузере.
+          </p>
+        </div>
+
+        <div class="hero__visual">
+          <div class="code-window">
+            <div class="code-window__bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code-window__tab">analytics.js</span>
+              <span class="code-window__hint">sandbox</span>
+            </div>
+            <ol class="code" aria-label="Пример кода разметки событий">
+              <li><span class="tok-key">const</span> <span class="tok-var">sandbox</span> = <span class="tok-fn">createSandbox</span>({</li>
+              <li>  <span class="tok-prop">metrica</span>: <span class="tok-num">12345678</span>,</li>
+              <li>  <span class="tok-prop">vkPixel</span>: <span class="tok-num">987654321</span>,</li>
+              <li>  <span class="tok-prop">ecommerce</span>: <span class="tok-key">true</span>,</li>
+              <li>});</li>
+              <li>&nbsp;</li>
+              <li><span class="tok-var">sandbox</span>.<span class="tok-fn">track</span>(<span class="tok-str">'lead'</span>, {</li>
+              <li>  <span class="tok-prop">form</span>: <span class="tok-str">'demo'</span>,</li>
+              <li>  <span class="tok-prop">value</span>: <span class="tok-num">4900</span>,</li>
+              <li>});</li>
+              <li>&nbsp;</li>
+              <li><span class="tok-comment">// YM → reachGoal('lead')</span></li>
+              <li><span class="tok-comment">// VK → reachGoal 'lead'</span></li>
+            </ol>
+            <div class="code-window__status">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>последнее событие: <b id="hero-event-name">page_view</b></span>
+              <time id="hero-event-time">только что</time>
+            </div>
+          </div>
+
+          <div class="floating-chip floating-chip--ym">
+            <span class="floating-chip__icon">Я</span>
+            <span><b>Метрика</b><small>reachGoal + ecommerce</small></span>
+          </div>
+          <div class="floating-chip floating-chip--vk">
+            <span class="floating-chip__icon">VK</span>
+            <span><b>VK Pixel</b><small>reachGoal + dataLayer</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="inside">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Что внутри</p>
+          <h2>Всё, что нужно для тренировки трекинга</h2>
+          <p class="section__lead">Не слайды, а рабочий лендинг: нажимайте, ломайте, проверяйте, как события доходят до обоих счётчиков.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card__icon card__icon--blue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8h8M8 11h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Форма с валидацией</h3>
+            <p>Маска телефона, обязательное согласие, ошибки по полям и success-состояние. Отдельные события на старт, ошибку и заявку.</p>
+            <p class="card__tags"><span>form_start</span><span>form_error</span><span>lead</span></p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon card__icon--red" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>17 событий</h3>
+            <p>Клики, скролл, меню, тарифы, FAQ, телефон, почта и мессенджер. Каждое событие уходит в Метрику и VK Pixel по единому имени.</p>
+            <p class="card__tags"><span>reachGoal</span><span>scroll</span><span>cta_click</span></p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon card__icon--green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16l-1.5 12h-13L4 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7a3 3 0 1 1 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Ecommerce через dataLayer</h3>
+            <p>Демо-оплата отправляет <code>purchase</code> с товаром, суммой и номером заказа в формате, который понимают обе системы.</p>
+            <p class="card__tags"><span>dataLayer</span><span>purchase</span><span>order_id</span></p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon card__icon--ink" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <h3>Отладчик внутри</h3>
+            <p>Панель показывает событие, параметры, каналы отправки, UTM и статус счётчиков. Работает даже без реальных ID.</p>
+            <p class="card__tags"><span>debug</span><span>UTM</span><span>no IDs</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="events">
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="eyebrow">Карта событий</p>
+            <h2>Один клик — два счётчика</h2>
+            <p class="section__lead">Имена событий совпадают с ID целей. Кнопка «Выстрелить» отправляет событие без прохождения сценария.</p>
+          </div>
+          <button class="btn btn--ghost btn--small" type="button" data-open-debug>Смотреть ленту</button>
+        </header>
+
+        <div class="table-scroll" role="region" aria-label="Таблица событий" tabindex="0">
+          <table class="events-table">
+            <caption class="sr-only">События лендинга и их отправка в VK Pixel и Яндекс Метрику</caption>
+            <thead>
+              <tr>
+                <th scope="col">Событие</th>
+                <th scope="col">Когда срабатывает</th>
+                <th scope="col">Яндекс Метрика</th>
+                <th scope="col">VK Pixel</th>
+                <th scope="col"><span class="sr-only">Проверка</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>page_view</code></td>
+                <td>Загрузка страницы и повторный вход</td>
+                <td><span class="pill pill--ym">авто</span> просмотр</td>
+                <td><span class="pill pill--vk">pageView</span> авто</td>
+                <td><span class="muted">автоматически</span></td>
+              </tr>
+              <tr>
+                <td><code>scroll_25/50/75/90</code></td>
+                <td>Глубина прокрутки, каждый порог один раз</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="scroll_50" data-fire-params='{"depth":50}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>cta_click</code></td>
+                <td>Клик по кнопке-призыву</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="cta_click" data-fire-params='{"place":"table","target":"test"}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>nav_click</code></td>
+                <td>Переход по пункту меню</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="nav_click" data-fire-params='{"link":"table"}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>pricing_view</code></td>
+                <td>Блок тарифов появился в зоне видимости</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="pricing_view" data-fire-params='{"section":"pricing"}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>begin_checkout</code></td>
+                <td>Клик по кнопке «Купить» в тарифе</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="begin_checkout" data-fire-params='{"tariff":"practice","value":4900}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>purchase</code></td>
+                <td>Подтверждение демо-оплаты в модальном окне</td>
+                <td><span class="pill pill--ym">reachGoal</span> + ecommerce</td>
+                <td><span class="pill pill--vk">reachGoal</span> + dataLayer</td>
+                <td><button class="fire" type="button" data-action="open-checkout" data-tariff="practice" data-name="Тариф «Практика»" data-price="4900">Оплатить</button></td>
+              </tr>
+              <tr>
+                <td><code>form_start</code></td>
+                <td>Первый фокус в поле заявки</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-action="focus-form">К форме</button></td>
+              </tr>
+              <tr>
+                <td><code>lead</code></td>
+                <td>Валидная отправка формы</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-action="go-form">К форме</button></td>
+              </tr>
+              <tr>
+                <td><code>form_error</code></td>
+                <td>Отправка с ошибками в полях</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="form_error" data-fire-params='{"fields":["phone"]}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>phone_click</code></td>
+                <td>Клик по номеру телефона</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="phone_click" data-fire-params='{"place":"table"}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>email_click</code></td>
+                <td>Клик по адресу почты</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="email_click" data-fire-params='{"place":"table"}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>messenger_click</code></td>
+                <td>Клик по ссылке в мессенджер</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-fire="messenger_click" data-fire-params='{"channel":"telegram","place":"table"}'>Выстрелить</button></td>
+              </tr>
+              <tr>
+                <td><code>faq_open</code></td>
+                <td>Раскрытие вопроса в FAQ</td>
+                <td><span class="pill pill--ym">reachGoal</span></td>
+                <td><span class="pill pill--vk">reachGoal</span></td>
+                <td><button class="fire" type="button" data-action="open-faq">Открыть FAQ</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Имена — рекомендация песочницы. В своих проектах держите единый словарь событий: одно действие = одно имя в коде, в Метрике и в VK.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Демо-тарифы</p>
+          <h2>Кнопка «Купить» — это <code>begin_checkout</code></h2>
+          <p class="section__lead">Цены вымышлены. Подтверждение в модальном окне отправляет <code>purchase</code> и ecommerce-объект в dataLayer.</p>
+        </header>
+
+        <div class="pricing">
+          <article class="price-card">
+            <p class="price-card__label">Старт</p>
+            <p class="price-card__price">1 900 <span>₽</span></p>
+            <p class="price-card__note">Для первого знакомства с трекингом</p>
+            <ul class="price-card__list">
+              <li>Разбор одного события</li>
+              <li>Проверка ID целей</li>
+              <li>Чек-лист диагностики</li>
+            </ul>
+            <button class="btn btn--outline btn--block js-buy" type="button" data-tariff="start" data-name="Тариф «Старт»" data-price="1900">Купить (демо)</button>
+          </article>
+
+          <article class="price-card price-card--featured">
+            <p class="price-card__badge">Хит практики</p>
+            <p class="price-card__label">Практика</p>
+            <p class="price-card__price">4 900 <span>₽</span></p>
+            <p class="price-card__note">Полный сценарий: форма, цели, ecommerce</p>
+            <ul class="price-card__list">
+              <li>Все 17 событий</li>
+              <li>Ecommerce и dataLayer</li>
+              <li>Разбор отладчика</li>
+              <li>Проверка UTM-меток</li>
+            </ul>
+            <button class="btn btn--light btn--block js-buy" type="button" data-tariff="practice" data-name="Тариф «Практика»" data-price="4900">Купить (демо)</button>
+          </article>
+
+          <article class="price-card">
+            <p class="price-card__label">Команда</p>
+            <p class="price-card__price">12 900 <span>₽</span></p>
+            <p class="price-card__note">Для маркетолога и разработчика</p>
+            <ul class="price-card__list">
+              <li>Словарь событий</li>
+              <li>Схема целей и воронки</li>
+              <li>Регламент проверки</li>
+            </ul>
+            <button class="btn btn--outline btn--block js-buy" type="button" data-tariff="team" data-name="Тариф «Команда»" data-price="12900">Купить (демо)</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="practice">
+      <div class="container">
+        <header class="section__head section__head--light">
+          <p class="eyebrow eyebrow--light">Практика</p>
+          <h2>Четыре шага до первых целей</h2>
+          <p class="section__lead">Подробные упражнения, проверки и «сломай и почини» — в файле <a href="PRACTICE.md">PRACTICE.md</a>.</p>
+        </header>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step__num">01</span>
+            <h3>Подключите счётчики</h3>
+            <p>Вставьте ID в <code>js/config.js</code>, откройте страницу с параметрами <code>?ym=…&amp;vk=…</code> или поставьте официальные сниппеты вручную — см. <a href="COUNTERS.md">COUNTERS.md</a>.</p>
+            <pre class="mini-code"><code>?ym=12345678&amp;vk=987654321&amp;debug=1</code></pre>
+          </article>
+
+          <article class="step">
+            <span class="step__num">02</span>
+            <h3>Создайте цели в Метрике</h3>
+            <p>Тип «Целевое событие», идентификатор совпадает с именем из таблицы: <code>lead</code>, <code>purchase</code>, <code>cta_click</code>…</p>
+            <p class="step__hint">Ecommerce-цель появится сама после <code>purchase</code> в dataLayer.</p>
+          </article>
+
+          <article class="step">
+            <span class="step__num">03</span>
+            <h3>Настройте события VK</h3>
+            <p>В пикселе добавьте JS-события с теми же ID. Для покупки включите сбор событий из dataLayer.</p>
+            <p class="step__hint">Проверка — по ленте отладчика и статистике событий пикселя.</p>
+          </article>
+
+          <article class="step">
+            <span class="step__num">04</span>
+            <h3>Пройдите сценарий</h3>
+            <p>Заявка с ошибкой, заявка без ошибки, покупка, звонок, FAQ. Сверьте каналы, параметры и UTM.</p>
+            <p class="step__hint">Жёсткая перезагрузка: <kbd>Ctrl</kbd> + <kbd>F5</kbd>.</p>
+          </article>
+        </div>
+
+        <div class="snippet-panel">
+          <div class="snippet-panel__copy">
+            <p class="eyebrow eyebrow--light">Своё событие</p>
+            <h3>Одна строка — два счётчика</h3>
+            <p>Обёртка уже знает про Метрику, VK Pixel и dataLayer. Используйте её вместо копипасты сниппетов по странице.</p>
+            <a class="btn btn--light btn--small" href="#lead" data-track="cta_click" data-track-params='{"place":"practice","target":"lead"}'>Проверить на форме</a>
+          </div>
+          <pre class="snippet-panel__code"><code><span class="tok-comment">// JS-событие в оба счётчика</span>
+SandboxAnalytics.track(<span class="tok-str">'custom_event'</span>, {
+  plan: <span class="tok-str">'pro'</span>,
+  value: <span class="tok-num">4900</span>
+});
+
+<span class="tok-comment">// Ecommerce-покупка в dataLayer</span>
+SandboxAnalytics.purchase({
+  tariff: <span class="tok-str">'pro'</span>,
+  name: <span class="tok-str">'Тариф «Практика»'</span>,
+  price: <span class="tok-num">4900</span>
+});</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lead">
+      <div class="container lead">
+        <div class="lead__copy">
+          <p class="eyebrow">Форма и цель lead</p>
+          <h2>Проверьте путь заявки целиком</h2>
+          <p class="section__lead">Начните вводить телефон — уйдёт <code>form_start</code>. Отправьте с ошибкой — <code>form_error</code>. Исправьте — <code>lead</code>.</p>
+          <ul class="check-list">
+            <li>Маска и нормализация номера до <code>+7XXXXXXXXXX</code></li>
+            <li>Ошибки по каждому полю без перезагрузки страницы</li>
+            <li>Заявка сохраняется только в <code>localStorage</code></li>
+            <li>В события не попадают имя и телефон</li>
+          </ul>
+          <div class="lead__contacts">
+            <a href="tel:+70000000000" data-contact="phone_click" data-contact-place="lead">+7 (000) 000-00-00</a>
+            <a href="mailto:hello@example.com" data-contact="email_click" data-contact-place="lead">hello@example.com</a>
+            <a href="https://t.me/example" target="_blank" rel="noopener noreferrer" data-contact="messenger_click" data-contact-channel="telegram" data-contact-place="lead">Telegram</a>
+          </div>
+          <p class="fine fine--light">Контакты вымышлены. Не вводите реальные персональные данные.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="lead-form" class="form" novalidate>
+            <h3 class="form__title">Тестовая заявка</h3>
+            <p class="form__subtitle">Заполните поля и посмотрите на ленту событий.</p>
+
+            <div class="field">
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Например, Анна" aria-describedby="error-name">
+              <p class="field__error" id="error-name" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" aria-describedby="error-phone">
+              <p class="field__error" id="error-phone" role="alert"></p>
+            </div>
+
+            <div class="consent">
+              <input id="consent" name="consent" type="checkbox" aria-describedby="error-consent">
+              <div>
+                <label for="consent">Согласен на обработку данных в демо-целях</label>
+                <p class="field__error" id="error-consent" role="alert"></p>
+              </div>
+              <button class="link" type="button" id="privacy-open">Политика</button>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit">
+              Отправить тестовую заявку
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form__note">Демо: запрос никуда не уходит, данные остаются в браузере.</p>
+          </form>
+
+          <div class="form-success" id="lead-success" hidden>
+            <span class="success-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Заявка создана</h3>
+            <p>Событие <code>lead</code> отправлено. Номер заявки:</p>
+            <p class="form-success__id" id="lead-success-id">LEAD-…</p>
+            <button class="btn btn--outline btn--block" type="button" id="lead-again">Отправить ещё одну</button>
+            <button class="btn btn--ghost btn--block" type="button" data-open-debug>Смотреть события</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Частые вопросы</h2>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item" data-question="Это настоящий лендинг?">
+            <summary>Это настоящий лендинг?</summary>
+            <div class="faq__body">
+              <p>Нет. Это учебная песочница: тарифы, контакты и оплата вымышлены. Никакие данные не уходят на сервер, а «покупка» существует только в браузере.</p>
+            </div>
+          </details>
+          <details class="faq__item" data-question="Где взять ID счётчиков?">
+            <summary>Где взять ID счётчиков?</summary>
+            <div class="faq__body">
+              <p>Номер Метрики виден в списке счётчиков и в коде счётчика. ID пикселя — в VK Ads: «Конверсии» → «Пиксели» → нужный пиксель. Вставьте оба в <code>js/config.js</code>.</p>
+            </div>
+          </details>
+          <details class="faq__item" data-question="Почему цель не появилась в отчёте?">
+            <summary>Почему цель не появилась в отчёте?</summary>
+            <div class="faq__body">
+              <p>Проверьте: ID цели совпадает с именем события, счётчик инициализирован, ecommerce включён для покупки, трекер не заблокирован. Отчёты обновляются с задержкой — иногда до нескольких часов.</p>
+            </div>
+          </details>
+          <details class="faq__item" data-question="Можно перенести разметку на свой сайт?">
+            <summary>Можно перенести разметку на свой сайт?</summary>
+            <div class="faq__body">
+              <p>Да: перенесите <code>js/analytics.js</code>, задайте ID и добавьте <code>data-track</code> / <code>data-fire</code> на нужные элементы. Не забудьте про согласие на обработку данных и политику конфиденциальности.</p>
+            </div>
+          </details>
+          <details class="faq__item" data-question="Что с персональными данными?">
+            <summary>Что с персональными данными?</summary>
+            <div class="faq__body">
+              <p>Форма хранит имя и маскированный телефон в <code>localStorage</code> вашего браузера. Не вводите реальные данные: для тренировки достаточно вымышленных.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a class="logo logo--footer" href="#top">
+          <span class="logo__mark" aria-hidden="true"><i></i><i></i></span>
+          <span class="logo__text">песочница<span>.</span>analytics</span>
+        </a>
+        <p class="footer__note">Учебный проект. Не публичная оферта. VK и Яндекс Метрика — товарные знаки правообладателей.</p>
+      </div>
+      <div class="footer__links">
+        <a href="README.md">README</a>
+        <a href="COUNTERS.md">Счётчики</a>
+        <a href="PRACTICE.md">Упражнения</a>
+        <button class="link" type="button" data-open-debug>Отладчик</button>
+      </div>
+      <p class="footer__year">© <span id="year">2026</span> sandbox.analytics</p>
+    </div>
+  </footer>
+
+  <button class="debug-fab" id="debug-toggle" type="button" aria-expanded="false" aria-controls="debug-panel">
+    <span class="live-dot" aria-hidden="true"></span>
+    Отладка
+    <span class="debug-fab__count" id="debug-count">0</span>
+  </button>
+
+  <aside class="debug" id="debug-panel" hidden aria-label="Панель отладки событий">
+    <header class="debug__head">
+      <div>
+        <p class="debug__title">Лента событий</p>
+        <p class="debug__subtitle">каналы, параметры, статус</p>
+      </div>
+      <div class="debug__actions">
+        <button class="debug__icon" type="button" id="debug-clear" title="Очистить ленту" aria-label="Очистить ленту">⌫</button>
+        <button class="debug__icon" type="button" id="debug-close" title="Закрыть" aria-label="Закрыть отладчик">×</button>
+      </div>
+    </header>
+    <div class="debug__config" id="debug-config"></div>
+    <div class="debug__scroll">
+      <ol class="debug__list" id="debug-list"></ol>
+      <p class="debug__empty" id="debug-empty">Событий пока нет. Нажмите кнопку на странице или «Выстрелить» в таблице.</p>
+    </div>
+    <footer class="debug__foot">
+      <button class="debug__btn" type="button" id="debug-copy">Скопировать JSON</button>
+      <span class="debug__hint"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>
+    </footer>
+  </aside>
+
+  <dialog class="dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="dialog__card">
+      <button class="dialog__close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+      <div id="checkout-view">
+        <p class="eyebrow">Демо-оплата</p>
+        <h2 id="checkout-title">Проверка purchase</h2>
+        <p class="dialog__lead">Подтвердите заказ, чтобы отправить событие покупки и ecommerce-объект в dataLayer.</p>
+        <dl class="summary">
+          <div><dt>Тариф</dt><dd id="checkout-name">—</dd></div>
+          <div><dt>Сумма</dt><dd id="checkout-price">—</dd></div>
+          <div><dt>Валюта</dt><dd>RUB</dd></div>
+        </dl>
+        <button class="btn btn--primary btn--block" type="button" id="checkout-confirm">Оплатить демо-заказ</button>
+        <p class="fine">Настоящая оплата не происходит.</p>
+      </div>
+      <div id="checkout-success" hidden>
+        <span class="success-icon success-icon--lg" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h2>Покупка отправлена</h2>
+        <p>Событие <code>purchase</code> ушло в Метрику и VK Pixel, а товар — в <code>dataLayer</code>.</p>
+        <p class="form-success__id" id="checkout-order">SB-…</p>
+        <button class="btn btn--primary btn--block" type="button" data-close-dialog>Готово</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog__card">
+      <button class="dialog__close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+      <p class="eyebrow">Демо-документ</p>
+      <h2 id="privacy-title">Политика конфиденциальности</h2>
+      <p>Это учебный текст, а не юридический документ. Форма не отправляет данные на сервер: имя и маскированный телефон сохраняются в <code>localStorage</code> вашего браузера.</p>
+      <p>Для реального проекта подготовьте политику по 152-ФЗ, возьмите отдельное согласие и обеспечьте удаление данных по запросу.</p>
+      <button class="btn btn--outline btn--block" type="button" data-close-dialog>Понятно</button>
+    </div>
+  </dialog>
+</body>
+</html>
